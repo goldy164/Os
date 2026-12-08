@@ -1,0 +1,6 @@
+{
+  "name": "ZOS — Zeta Operating System",
+  "description": "Custom boot sequence and Coming Soon reveal for ZOS (Zeta Operating System).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
