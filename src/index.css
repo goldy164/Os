@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -14,11 +15,18 @@
     width: 100%;
     margin: 0;
     padding: 0;
-    background-color: #000000;
+    background-color: #090b0f;
     font-family: var(--font-display);
     overflow: hidden;
+    overscroll-behavior: none;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
+  }
+
+  input,
+  textarea {
+    user-select: text;
+    -webkit-user-select: text;
   }
 }
 
@@ -28,6 +36,115 @@
 
 .font-mono-tech {
   font-family: var(--font-mono);
+}
+
+/* Smooth GPU-composited ZOS Mobile OS transitions */
+@keyframes zos-home-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.98) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+  }
+}
+
+@keyframes zos-app-open {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) translateZ(0);
+  }
+}
+
+@keyframes zos-wp-drift-1 {
+  0%,
+  100% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.07);
+  }
+}
+
+@keyframes zos-wp-drift-2 {
+  0%,
+  100% {
+    transform: translate3d(3%, 2%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-4%, -3%, 0) scale(0.96);
+  }
+}
+
+@keyframes zos-wp-drift-3 {
+  0%,
+  100% {
+    transform: translate3d(0%, 2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3%, -2%, 0) scale(1.06);
+  }
+}
+
+@keyframes zos-widget-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) translateZ(0);
+  }
+}
+
+.animate-zos-home-enter {
+  animation: zos-home-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-zos-app-open {
+  animation: zos-app-open 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-zos-wp-1 {
+  animation: zos-wp-drift-1 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-zos-wp-2 {
+  animation: zos-wp-drift-2 17s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-zos-wp-3 {
+  animation: zos-wp-drift-3 19s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-zos-widget-1 {
+  animation: zos-widget-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+  will-change: transform, opacity;
+}
+
+.animate-zos-widget-2 {
+  animation: zos-widget-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+  will-change: transform, opacity;
+}
+
+.animate-zos-widget-grid {
+  animation: zos-widget-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+  will-change: transform, opacity;
+}
+
+.animate-zos-dock-enter {
+  animation: zos-widget-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+  will-change: transform, opacity;
 }
 
 /* ==========================================================================
@@ -334,6 +451,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-zos-home-enter,
+  .animate-zos-app-open,
+  .animate-zos-wp-1,
+  .animate-zos-wp-2,
+  .animate-zos-wp-3,
+  .animate-zos-widget-1,
+  .animate-zos-widget-2,
+  .animate-zos-widget-grid,
+  .animate-zos-dock-enter,
   .animate-zos-z-charge,
   .animate-zos-fracture-glow,
   .animate-zos-shard-explode,

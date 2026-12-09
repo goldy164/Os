@@ -1,20 +1,20 @@
 import {useEffect, useState} from 'react';
 import {BootScreen} from './components/BootScreen';
-import {ComingSoonScreen} from './components/ComingSoonScreen';
+import {ZosShell} from './components/os/ZosShell';
 
-type ScreenPhase = 'boot' | 'transitioning' | 'coming-soon';
+type StartupPhase = 'boot' | 'transitioning' | 'home';
 
 export default function App() {
-  const [phase, setPhase] = useState<ScreenPhase>('boot');
+  const [phase, setPhase] = useState<StartupPhase>('boot');
 
   useEffect(() => {
-    // 7-second startup sequence before transitioning smoothly to Coming Soon
+    // Preserve existing 7-second ZOS boot sequence, then open ZOS Home Screen
     const startTransitionTimer = window.setTimeout(() => {
       setPhase('transitioning');
     }, 6850);
 
     const completeTransitionTimer = window.setTimeout(() => {
-      setPhase('coming-soon');
+      setPhase('home');
     }, 7550);
 
     return () => {
@@ -25,8 +25,8 @@ export default function App() {
 
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-black">
-      {phase !== 'boot' && <ComingSoonScreen />}
-      {phase !== 'coming-soon' && <BootScreen isExiting={phase === 'transitioning'} />}
+      {phase !== 'boot' && <ZosShell />}
+      {phase !== 'home' && <BootScreen isExiting={phase === 'transitioning'} />}
     </div>
   );
 }
